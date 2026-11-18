@@ -6,7 +6,7 @@ export const projects: IProject[] = [
     id: uniqueId(),
     title: "Atomic Habits",
     description:
-      "A personal growth OS in one pnpm monorepo: habit missions with streaks and XP, real-time multiplayer party games, a shared trip planner, and RiseCore, a pipeline that renders Reels with Remotion, has Claude write the captions and posts them to Facebook every day.",
+      "A personal growth OS in one pnpm monorepo: habit missions with streaks and XP, real-time multiplayer party games, a shared trip planner, a daily news and trends radar, and RiseCore, a pipeline that renders Reels with Remotion, has Claude write the captions and posts them to Facebook every day.",
     techStacks: [
       "Next.js",
       "Express",
@@ -29,6 +29,10 @@ export const projects: IProject[] = [
         label: "Plan trip",
         url: "https://atomic-habits-ai.vercel.app/plan-trip",
       },
+      {
+        label: "Trend radar",
+        url: "https://atomic-habits-ai.vercel.app/trend-radar",
+      },
     ],
     githubLink: "https://github.com/whittaker-dev/Atomic-Habits",
     features: [
@@ -37,6 +41,8 @@ export const projects: IProject[] = [
       "Games hub: Bomb Arena (up to 6 players, bots, 72 characters, 13 maps), Paint Turf (3D, Three.js) and Draw & Guess (Vietnamese word packs)",
       "Friends join a game by link, room code or QR; games run entirely in the browser",
       "Plan trip: shared plan with members, transport, stays and a day-by-day itinerary in English and Vietnamese, saved on the server so the group stays in sync",
+      "Trend radar: the day's news and trends in one no-login page, from VnExpress, Google Trends, Google News, GameK and YouTube trending, with search across every section",
+      "Trend radar sources are fetched on the server and cached for 15 minutes, so feeds that block the browser still load and the YouTube key stays private; a failing source shows its own notice while the rest keep working",
       "RiseCore: Reels rendered with Remotion and Three.js, captions written by the Claude API, posted to a Facebook Page daily by GitHub Actions as drafts or scheduled posts",
       "Built with Claude Code as the AI pair programmer",
     ],
