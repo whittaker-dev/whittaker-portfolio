@@ -1,7 +1,9 @@
 "use client";
 import SectionHeading from "@/packages/components/SectionHeading";
+import { pop } from "@/packages/fx";
 import { t } from "i18next";
 import { motion } from "motion/react";
+import { useRef } from "react";
 import { Trans } from "react-i18next";
 
 const CORE_TECHNOLOGIES = [
@@ -21,6 +23,8 @@ const CORE_TECHNOLOGIES = [
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 const AboutMe = () => {
+  // How many badges have been popped, so every fifth gets the big version.
+  const popped = useRef(0);
   return (
     <section id="about" className="py-24 md:py-36">
       <div className="shell">
@@ -49,7 +53,12 @@ const AboutMe = () => {
                       delay: Math.min(index * 0.04, 0.3),
                       ease: EASE_OUT_EXPO,
                     }}
-                    className="border border-line px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-brand-ink hover:text-brand-ink"
+                    // Decoration only: each badge pops like a Sakuga rating star, every fifth one with a burst.
+                    onClick={(event) => {
+                      popped.current += 1;
+                      pop(event.currentTarget, popped.current % 5 === 0);
+                    }}
+                    className="cursor-pointer select-none border border-line px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-brand-ink hover:text-brand-ink"
                   >
                     {tech}
                   </motion.li>

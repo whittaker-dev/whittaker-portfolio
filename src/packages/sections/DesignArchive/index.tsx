@@ -131,7 +131,6 @@ const DesignArchive = () => {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
               <ViewSwitch
-                id="poster-view"
                 label={t("poster_view")}
                 value={view}
                 options={VIEWS.map((option) => ({

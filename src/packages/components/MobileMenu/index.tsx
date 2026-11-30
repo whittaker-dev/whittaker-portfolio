@@ -1,6 +1,7 @@
 "use client";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { resumeUrl } from "@/packages/database";
+import { check, pick } from "@/packages/fx";
 import { useMotionPreference } from "@/providers/Motion";
 import { useTheme } from "@/providers/Theme";
 import { Icon } from "@iconify/react";
@@ -142,7 +143,10 @@ const MobileMenu = ({ isOpen, onClose, menus, activeId }: Props) => {
               <div className="flex items-center justify-between border-t border-line py-5">
                 <button
                   type="button"
-                  onClick={toggleMotion}
+                  onClick={(event) => {
+                    pick(event.currentTarget);
+                    toggleMotion();
+                  }}
                   aria-pressed={motionEnabled}
                   className="text-sm font-medium text-ink-muted"
                 >
@@ -150,7 +154,10 @@ const MobileMenu = ({ isOpen, onClose, menus, activeId }: Props) => {
                 </button>
                 <button
                   type="button"
-                  onClick={toggleTheme}
+                  onClick={(event) => {
+                    check(event.currentTarget, true);
+                    toggleTheme();
+                  }}
                   className="flex items-center gap-2 text-sm font-medium text-ink-muted"
                 >
                   <Icon

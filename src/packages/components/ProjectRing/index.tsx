@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import Squash from "../Squash";
 import WaveText from "../WaveText";
 
 // Looking slightly down onto the ring is what makes it read as a circle, not a row.
@@ -267,30 +268,36 @@ const ProjectRing = ({ projects, onOpen }: Props) => {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => goBy(-1)}
-            aria-label={t("previous_project")}
-            className="flex size-12 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
-          >
-            <Icon icon="ph:arrow-left-bold" className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => goBy(1)}
-            aria-label={t("next_project")}
-            className="flex size-12 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
-          >
-            <Icon icon="ph:arrow-right-bold" className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpen(active)}
-            className="ml-2 inline-flex h-12 items-center gap-2 bg-brand px-5 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
-          >
-            {t("open_details")}
-            <Icon icon="ph:arrow-up-right-bold" className="size-4" />
-          </button>
+          <Squash variant="secondary">
+            <button
+              type="button"
+              onClick={() => goBy(-1)}
+              aria-label={t("previous_project")}
+              className="flex size-12 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
+            >
+              <Icon icon="ph:arrow-left-bold" className="size-4" />
+            </button>
+          </Squash>
+          <Squash variant="secondary">
+            <button
+              type="button"
+              onClick={() => goBy(1)}
+              aria-label={t("next_project")}
+              className="flex size-12 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
+            >
+              <Icon icon="ph:arrow-right-bold" className="size-4" />
+            </button>
+          </Squash>
+          <Squash>
+            <button
+              type="button"
+              onClick={() => onOpen(active)}
+              className="ml-2 inline-flex h-12 items-center gap-2 bg-brand px-5 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
+            >
+              {t("open_details")}
+              <Icon icon="ph:arrow-up-right-bold" className="size-4" />
+            </button>
+          </Squash>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 import { resumeUrl } from "@/packages/database";
+import { check, pick } from "@/packages/fx";
 import { useActiveSection } from "@/packages/hooks";
 import { useMotionPreference } from "@/providers/Motion";
 import { useTheme } from "@/providers/Theme";
@@ -87,7 +88,11 @@ const Header = () => {
         <div className="flex items-center gap-1 md:gap-3">
           <button
             type="button"
-            onClick={toggleMotion}
+            onClick={(event) => {
+              // The Sakuga radio pick; it plays before motion goes off, and is skipped once it is off.
+              pick(event.currentTarget);
+              toggleMotion();
+            }}
             aria-pressed={motionEnabled}
             aria-label={t("toggle_motion")}
             className="hidden items-center gap-2 px-2 py-2 text-[12px] font-medium text-ink-muted transition-colors hover:text-ink md:flex"
@@ -116,7 +121,11 @@ const Header = () => {
 
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(event) => {
+              // The Sakuga checkbox tick, at full strength both ways.
+              check(event.currentTarget, true);
+              toggleTheme();
+            }}
             aria-label={
               theme === "dark" ? t("switch_to_light") : t("switch_to_dark")
             }

@@ -4,6 +4,7 @@ import AssembleFigure, {
 } from "@/packages/components/AssembleFigure";
 import CountUp from "@/packages/components/CountUp";
 import Magnetic from "@/packages/components/Magnetic";
+import Squash from "@/packages/components/Squash";
 import ScrambleText from "@/packages/components/ScrambleText";
 import SplitReveal from "@/packages/components/SplitReveal";
 import {
@@ -186,16 +187,18 @@ const HeroSection = () => {
             animate={state}
           >
             <Magnetic strength={0.35}>
-              <a
-                href="#projects"
-                className="group inline-flex h-12 items-center gap-3 bg-brand px-6 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
-              >
-                {t("see_my_work")}
-                <Icon
-                  icon="ph:arrow-down-bold"
-                  className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                />
-              </a>
+              <Squash>
+                <a
+                  href="#projects"
+                  className="group inline-flex h-12 items-center gap-3 bg-brand px-6 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
+                >
+                  {t("see_my_work")}
+                  <Icon
+                    icon="ph:arrow-down-bold"
+                    className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  />
+                </a>
+              </Squash>
             </Magnetic>
             <a
               href={resumeUrl}

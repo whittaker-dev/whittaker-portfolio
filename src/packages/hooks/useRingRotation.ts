@@ -1,3 +1,4 @@
+import { dragging, fling } from "@/packages/fx";
 import { useMotionPreference } from "@/providers/Motion";
 import {
   animate,
@@ -54,6 +55,11 @@ export const useRingRotation = ({
     startX: number;
     startRotation: number;
     moved: boolean;
+    /** The last pointer sample and the speed since the one before, in px per ms, for the drag effects. */
+    lastX: number;
+    lastY: number;
+    lastAt: number;
+    speed: number;
   } | null>(null);
   // A drag ends with a click on whatever item is under the pointer; that click must not count.
   const suppressClick = useRef(false);
@@ -101,6 +107,10 @@ export const useRingRotation = ({
       startX: event.clientX,
       startRotation: rotation.get(),
       moved: false,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      lastAt: event.timeStamp,
+      speed: 0,
     };
   };
 
@@ -115,12 +125,23 @@ export const useRingRotation = ({
       event.currentTarget.setPointerCapture(event.pointerId);
     }
     rotation.set(current.startRotation + dx * DEG_PER_PX);
+    // The Sakuga slider's drag: dragged fast, clouds and speed lines roll up behind the pointer.
+    const elapsed = event.timeStamp - current.lastAt;
+    if (elapsed > 0) {
+      current.speed = (event.clientX - current.lastX) / elapsed;
+      dragging(event.clientX, event.clientY, current.speed);
+    }
+    current.lastX = event.clientX;
+    current.lastY = event.clientY;
+    current.lastAt = event.timeStamp;
   };
 
   const onPointerEnd = () => {
     const current = drag.current;
     drag.current = null;
     if (!current?.moved) return;
+    // Let go while still moving, and a crescent flies on ahead.
+    fling(current.lastX, current.lastY, current.speed);
     suppressClick.current = true;
     setTimeout(() => (suppressClick.current = false), 0);
     const projected =

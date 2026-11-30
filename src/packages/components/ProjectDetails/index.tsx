@@ -5,6 +5,7 @@ import { t } from "i18next";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { Dialog as DialogPrimitive } from "radix-ui";
+import Squash from "../Squash";
 import WaveText from "../WaveText";
 
 type Props = {
@@ -72,30 +73,33 @@ const ProjectDetails = ({ project, number, isOpen, onClose }: Props) => {
 
                   <div className="mt-8 flex flex-wrap gap-3">
                     {project.demos?.map((demo) => (
-                      <a
-                        key={demo.url}
-                        href={demo.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center gap-2 bg-brand px-5 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
-                      >
-                        {demo.label ?? t("live_demo")}
-                        <Icon
-                          icon="ph:arrow-up-right-bold"
-                          className="size-4"
-                        />
-                      </a>
+                      <Squash key={demo.url}>
+                        <a
+                          href={demo.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-11 items-center gap-2 bg-brand px-5 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
+                        >
+                          {demo.label ?? t("live_demo")}
+                          <Icon
+                            icon="ph:arrow-up-right-bold"
+                            className="size-4"
+                          />
+                        </a>
+                      </Squash>
                     ))}
                     {project.githubLink && (
-                      <a
-                        href={project.githubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center gap-2 border border-line-strong px-5 text-sm font-semibold transition-colors hover:border-brand-ink hover:text-brand-ink"
-                      >
-                        <Icon icon="ph:github-logo-bold" className="size-4" />
-                        GitHub
-                      </a>
+                      <Squash variant="secondary">
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-11 items-center gap-2 border border-line-strong px-5 text-sm font-semibold transition-colors hover:border-brand-ink hover:text-brand-ink"
+                        >
+                          <Icon icon="ph:github-logo-bold" className="size-4" />
+                          GitHub
+                        </a>
+                      </Squash>
                     )}
                   </div>
 

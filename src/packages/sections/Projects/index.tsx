@@ -56,7 +56,6 @@ const Projects = () => {
           description={t("projects_desc")}
           aside={
             <ViewSwitch
-              id="project-view"
               label={t("view_mode")}
               value={view}
               options={VIEWS.map((option) => ({

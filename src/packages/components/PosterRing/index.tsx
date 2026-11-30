@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import Squash from "../Squash";
 
 // The ring needs enough positions to read as a closed curve around the viewer, so a
 // short list is repeated until it has at least this many.
@@ -251,30 +252,36 @@ const PosterRing = ({ works, onOpen }: Props) => {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => goBy(-1)}
-            aria-label={t("previous_poster")}
-            className="flex size-11 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
-          >
-            <Icon icon="ph:arrow-left-bold" className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => goBy(1)}
-            aria-label={t("next_poster")}
-            className="flex size-11 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
-          >
-            <Icon icon="ph:arrow-right-bold" className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpen(active)}
-            className="ml-1 inline-flex h-11 items-center gap-2 bg-brand px-4 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
-          >
-            <Icon icon="ph:arrows-out-simple-bold" className="size-4" />
-            {t("view")}
-          </button>
+          <Squash variant="secondary">
+            <button
+              type="button"
+              onClick={() => goBy(-1)}
+              aria-label={t("previous_poster")}
+              className="flex size-11 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
+            >
+              <Icon icon="ph:arrow-left-bold" className="size-4" />
+            </button>
+          </Squash>
+          <Squash variant="secondary">
+            <button
+              type="button"
+              onClick={() => goBy(1)}
+              aria-label={t("next_poster")}
+              className="flex size-11 items-center justify-center border border-line-strong transition-colors hover:border-brand-ink hover:text-brand-ink"
+            >
+              <Icon icon="ph:arrow-right-bold" className="size-4" />
+            </button>
+          </Squash>
+          <Squash>
+            <button
+              type="button"
+              onClick={() => onOpen(active)}
+              className="ml-1 inline-flex h-11 items-center gap-2 bg-brand px-4 text-sm font-semibold text-on-brand transition-[filter] hover:brightness-125"
+            >
+              <Icon icon="ph:arrows-out-simple-bold" className="size-4" />
+              {t("view")}
+            </button>
+          </Squash>
         </div>
       </div>
 

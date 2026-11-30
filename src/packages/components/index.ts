@@ -21,6 +21,7 @@ import PosterLightbox from "./PosterLightbox";
 import ViewSwitch from "./ViewSwitch";
 import ProjectDetails from "./ProjectDetails";
 import AssembleFigure from "./AssembleFigure";
+import Squash from "./Squash";
 
 export {
   Header,
@@ -46,4 +47,5 @@ export {
   ViewSwitch,
   ProjectDetails,
   AssembleFigure,
+  Squash,
 };

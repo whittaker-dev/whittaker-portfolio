@@ -1,5 +1,6 @@
 "use client";
 import { ITechStackCategory, techStackCategories } from "@/packages/database";
+import { tabLanding } from "@/packages/fx";
 import { Icon } from "@iconify/react";
 import { t } from "i18next";
 import { LayoutGroup, motion } from "motion/react";
@@ -9,6 +10,8 @@ import TechStackRow from "../TechStackRow";
 import WaveText from "../WaveText";
 
 const ALL = "all";
+// About when the fill's spring reaches the new tab.
+const LANDING_MS = 220;
 
 const CategoryGroup = ({ category }: { category: ITechStackCategory }) => {
   // Most years first, so each group opens on its strongest tools.
@@ -80,7 +83,7 @@ const TechStackList = () => {
           aria-label={t("technology_stack")}
           className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-wrap md:px-0"
         >
-          {tabs.map((tab) => {
+          {tabs.map((tab, index) => {
             const isSelected = selected === tab;
             return (
               <button
@@ -89,7 +92,14 @@ const TechStackList = () => {
                 role="tab"
                 aria-selected={isSelected}
                 aria-controls="stack-panel"
-                onClick={() => setSelected(tab)}
+                onClick={(event) => {
+                  if (isSelected) return;
+                  const button = event.currentTarget;
+                  const direction = Math.sign(index - tabs.indexOf(selected));
+                  setSelected(tab);
+                  // The Sakuga tab's landing, once the fill has slid across.
+                  setTimeout(() => tabLanding(button, direction), LANDING_MS);
+                }}
                 className={twMerge(
                   "relative h-9 shrink-0 border border-line px-4 text-[13px] font-medium text-ink-muted transition-colors hover:text-ink",
                   isSelected && "border-ink text-paper hover:text-paper",

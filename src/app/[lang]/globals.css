@@ -184,3 +184,32 @@ html[data-cursor="on"] textarea {
     scroll-behavior: auto;
   }
 }
+
+/* Sakuga VFX (src/packages/fx): the one-frame impact flash on a button, and the canvas its burst is drawn on,
+   sitting behind the button and spilling past it. */
+.sakuga-inv {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border-color: var(--ink) !important;
+}
+
+[data-sakuga-host] > canvas.back {
+  position: absolute;
+  left: -160px;
+  top: -160px;
+  width: calc(100% + 320px);
+  height: calc(100% + 320px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* The library's ready-made elements (the intro's progress bar, the mobile theme switch) in the site's blue
+   instead of their lavender and pink. Their own defaults sit in :where(:root), so these win. */
+:root {
+  --sk-card: #ffffff;
+  --sk-ink: #0a1450;
+  --sk-soft: color-mix(in oklch, var(--brand-ink) 42%, white);
+  --sk-pri: var(--brand);
+  --sk-acc: var(--brand-ink);
+  --sk-fill: var(--brand);
+}
