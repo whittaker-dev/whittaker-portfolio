@@ -71,7 +71,8 @@ const PosterCard = ({
 
   return (
     <div
-      className="absolute left-1/2 top-1/2"
+      // Only the poster button takes taps (see the ring container below for why).
+      className="pointer-events-none absolute left-1/2 top-1/2"
       style={{
         width,
         marginLeft: -width / 2,
@@ -204,7 +205,11 @@ const PosterRing = ({ works, onOpen }: Props) => {
         }}
       >
         <motion.div
-          className="absolute inset-0"
+          // Pulled toward the camera, this layer projects about twice the stage's size. It is invisible,
+          // but iOS Safari hit-tests the projected box, so it swallowed taps on the Ring/Grid switch above
+          // the stage. It and the poster wrappers ignore the pointer; the poster buttons take it back, and
+          // a drag on empty stage still lands on the stage itself.
+          className="pointer-events-none absolute inset-0"
           style={{
             transformStyle: "preserve-3d",
             z: radius * CENTRE_PULL,
