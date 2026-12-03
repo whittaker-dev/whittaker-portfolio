@@ -30,9 +30,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Whittaker Tran — Software Engineer",
+  title: "Trần Minh Tài — Software Engineer",
   description:
-    "Whittaker Tran, full-stack software engineer in Ho Chi Minh City. React, Next.js, Node.js, TypeScript and AWS.",
+    "Trần Minh Tài, full-stack software engineer in Ho Chi Minh City. React, Next.js, Node.js, TypeScript and AWS.",
 };
 
 export const viewport: Viewport = {

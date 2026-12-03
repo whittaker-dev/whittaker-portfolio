@@ -27,7 +27,7 @@ const SURGES = [
   [1500, 1],
 ] as const;
 const HOLD_AFTER_DONE_MS = 1300;
-const NAME = "WHITTAKER TRAN";
+const NAME = "MINH TÀI";
 const EASE_IN_OUT_QUART = [0.76, 0, 0.24, 1] as const;
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -132,7 +132,9 @@ const Intro = () => {
             transition: { duration: 0.85, ease: EASE_IN_OUT_QUART },
           }}
         >
-          <div className="flex overflow-hidden">
+          {/* The mask leaves room above the letters for the accent on the À of TÀI: a quarter of the
+              letters' size, which is set on the letters themselves, so it is written out here. */}
+          <div className="flex overflow-hidden pt-[clamp(0.625rem,2.25vw,1.875rem)]">
             {NAME.split("").map((letter, index) => (
               <motion.span
                 key={index}

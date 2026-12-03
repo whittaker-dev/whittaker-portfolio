@@ -78,7 +78,7 @@ const MobileMenu = ({ isOpen, onClose, menus, activeId }: Props) => {
             <DialogPanel className="shell flex h-full flex-col">
               <div className="flex h-16 items-center justify-between">
                 <DialogTitle className="display text-2xl">
-                  WHITTAKER
+                  MINH TÀI
                   <span className="ml-0.5 inline-block size-1.5 bg-brand-ink" />
                 </DialogTitle>
                 <button

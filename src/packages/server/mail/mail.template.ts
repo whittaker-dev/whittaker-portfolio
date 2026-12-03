@@ -147,7 +147,7 @@ export const buildContactEmail = (
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <td style="font-family:${DISPLAY};font-size:20px;letter-spacing:0.02em;color:#f4f2ec;text-transform:uppercase;">
-                      Whittaker<span style="color:${BRAND.blueOnDark};">.</span>
+                      Minh Tài<span style="color:${BRAND.blueOnDark};">.</span>
                     </td>
                     <td align="right" style="font-family:${MONO};font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:${BRAND.nightMuted};">
                       New message

@@ -7,7 +7,7 @@ const Footer = () => {
     <footer className="border-t border-line">
       <div className="shell flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
         <a href="#top" className="display flex items-baseline text-2xl">
-          WHITTAKER
+          MINH TÀI
           <span className="ml-0.5 inline-block size-1.5 bg-brand-ink" />
         </a>
 

@@ -46,9 +46,9 @@ const Header = () => {
         <a
           href="#top"
           className="display flex items-baseline text-2xl tracking-[0.01em]"
-          aria-label="Whittaker Tran, back to top"
+          aria-label="Minh Tài, back to top"
         >
-          WHITTAKER
+          MINH TÀI
           <span className="ml-0.5 inline-block size-1.5 bg-brand-ink" />
         </a>
 

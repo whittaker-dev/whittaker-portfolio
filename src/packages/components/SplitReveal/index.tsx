@@ -71,10 +71,12 @@ const SplitReveal = ({
         const isLast = index === words.length - 1;
         return (
           <React.Fragment key={`${value}-${index}`}>
-            {/* Bottom padding keeps descenders and the stop inside the mask. */}
+            {/* Bottom padding keeps descenders and the stop inside the mask; top padding keeps
+                accents on capitals (the À of Tài), which rise above the tight line height, from
+                being cut off. The negative margin gives that room back so the line does not grow. */}
             <span
               aria-hidden="true"
-              className="inline-block overflow-hidden pb-[0.06em] align-bottom"
+              className="-mt-[0.25em] inline-block overflow-hidden pb-[0.06em] pt-[0.25em] align-bottom"
             >
               <motion.span variants={word} className="inline-block">
                 {wave ? <WaveLetters value={value} /> : value}

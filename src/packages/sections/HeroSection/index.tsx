@@ -151,7 +151,7 @@ const HeroSection = () => {
         <div className="order-2 lg:order-1 lg:col-span-5 lg:self-end">
           <SplitReveal
             as="h1"
-            text="Whittaker Tran"
+            text="Minh Tài"
             withStop
             play={introDone}
             stagger={0.08}
@@ -242,7 +242,7 @@ const HeroSection = () => {
             >
               <AssembleFigure
                 src="/assets/images/avatar-illustration.webp"
-                alt="Illustrated portrait of Whittaker Tran"
+                alt="Illustrated portrait of Minh Tài"
                 intrinsicWidth={1075}
                 intrinsicHeight={1463}
                 sizes="(min-width: 1024px) 520px, 360px"
